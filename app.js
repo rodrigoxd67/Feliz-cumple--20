@@ -6,8 +6,8 @@ const PAGE_SONG = 'coqueta.mp3';
 const FINAL_SONG = 'reina-pepiada.mp3';
 const GAME_AUDIO = 'premio-waffer.mp4';
 let pageAudio, finalAudio, gameAudio, pageSongPausedForReward=false;
-// TEMPORARY PREVIEW: unlock before publishing the final midnight lock.
-const UNLOCK_AT=new Date('2020-12-03T00:00:00-05:00').getTime();
+const PREVIEW=new URLSearchParams(location.search).has('preview');
+const UNLOCK_AT=PREVIEW?0:new Date('2026-12-03T00:00:00-05:00').getTime();
 let lockTimer,siteLocked=false;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
