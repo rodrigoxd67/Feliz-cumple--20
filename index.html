@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8f7">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Un pequeño universo para celebrar tus 20. Hecho con mucho cariño, para Waffer.">
+  <title>Para Waffer · Felices 20</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="premio-waffer.mp4" as="audio" type="audio/mp4">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="site-locked">
+  <div class="lock-screen" id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+    <div class="lock-card">
+      <div class="lock-kicker">UN PEQUEÑO REGALO</div>
+      <div class="lock-heart" aria-hidden="true">♡</div>
+      <h1 id="lock-title">Se abre a medianoche,<br><em>mi Waffer.</em></h1>
+      <p>Este lugarcito está guardado para ti.<br>Falta muy poquito para poder entrar.</p>
+      <div class="lock-countdown" aria-live="polite" aria-label="Cuenta regresiva hasta la medianoche">
+        <div><strong id="lock-days">00</strong><span>días</span></div>
+        <div><strong id="lock-hours">00</strong><span>horas</span></div>
+        <div><strong id="lock-minutes">00</strong><span>minutos</span></div>
+        <div><strong id="lock-seconds">00</strong><span>segundos</span></div>
+      </div>
+      <div class="lock-date">3 DE DICIEMBRE · 00:00 · HORA DE PERÚ</div>
+      <p class="lock-note"><span aria-hidden="true">✦</span> Vuelve cuando el reloj marque las doce.</p>
+    </div>
+  </div>
+  <svg class="svg-library" aria-hidden="true"><defs>
+    <radialGradient id="fur" cx="35%" cy="25%"><stop stop-color="#fff3e9"/><stop offset=".65" stop-color="#ead7d4"/><stop offset="1" stop-color="#b6a0ba"/></radialGradient>
+    <linearGradient id="ear" x2="1" y2="1"><stop stop-color="#eeb3c6"/><stop offset="1" stop-color="#bb7ba8"/></linearGradient>
+    <radialGradient id="heartShine" cx="30%" cy="25%"><stop stop-color="#ffd6e4"/><stop offset=".4" stop-color="#ee98ba"/><stop offset="1" stop-color="#a94778"/></radialGradient>
+    <symbol id="kitty" viewBox="0 0 260 270">
+      <ellipse cx="132" cy="246" rx="91" ry="14" fill="#090714" opacity=".2"/>
+      <path d="M179 222c67 12 61-64 33-55-18 6 8 29-17 29" fill="none" stroke="#c5b0c3" stroke-width="22" stroke-linecap="round"/>
+      <ellipse cx="129" cy="195" rx="65" ry="56" fill="url(#fur)"/>
+      <path d="M54 113 53 34Q52 20 67 30l55 35M147 65l48-37q16-9 15 9l-2 82" fill="url(#fur)"/>
+      <path d="m64 43 2 51 36-20ZM193 44l-34 30 36 17Z" fill="url(#ear)"/>
+      <ellipse cx="131" cy="119" rx="86" ry="69" fill="url(#fur)"/>
+      <path d="M77 119q12-16 24 0m59 0q12-16 24 0" fill="none" stroke="#4c364a" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="75" cy="135" rx="14" ry="8" fill="#e2a0b5" opacity=".6"/><ellipse cx="183" cy="135" rx="14" ry="8" fill="#e2a0b5" opacity=".6"/>
+      <path d="m122 129 9 7 9-7q-8-7-18 0" fill="#ac6c86"/><path d="M131 136v6m-12 0q6 8 12 0 6 8 12 0" fill="none" stroke="#6a4c63" stroke-width="3" stroke-linecap="round"/>
+      <path d="m60 137-29-4m29 13-27 6m168-15 28-4m-28 13 27 6" stroke="#9b8399" stroke-width="2" stroke-linecap="round"/>
+      <path d="M132 229c-6-4-52-32-52-55 0-26 34-30 52-9 18-21 52-17 52 9 0 23-46 51-52 55" fill="url(#heartShine)"/>
+      <ellipse cx="86" cy="191" rx="15" ry="22" fill="url(#fur)" transform="rotate(-30 86 191)"/><ellipse cx="178" cy="191" rx="15" ry="22" fill="url(#fur)" transform="rotate(30 178 191)"/>
+      <ellipse cx="95" cy="239" rx="25" ry="13" fill="url(#fur)"/><ellipse cx="164" cy="239" rx="25" ry="13" fill="url(#fur)"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 40 40"><path d="M20 0q2 18 20 20-18 2-20 20Q18 22 0 20 18 18 20 0" fill="currentColor"/></symbol>
+  </defs></svg>
+  <div class="sky" aria-hidden="true"></div>
+  <div id="particles" aria-hidden="true"></div>
+  <header class="header">
+    <a class="wordmark" href="#inicio" aria-label="Volver al inicio">w<span>♥</span></a>
+    <div class="dedication">UN PEQUEÑO UNIVERSO <span>solo para ti</span></div>
+    <button class="sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Desactivar sonido"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">Sonido</span><span class="sound-state">on</span></button>
+  </header>
+
+  <main id="main">
+    <section class="scene intro active" id="inicio" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <div class="eyebrow"><span class="tiny-star">✦</span> 3 DE DICIEMBRE · TU DÍA</div>
+        <h1 id="intro-title" tabindex="-1">Felices veinte,<br>mi <em>Waffer.</em></h1>
+        <p class="intro-text">Entre tantas personas, qué bonita casualidad<br class="desktop-break"> haber coincidido contigo.</p>
+        <p class="quiet">Hoy te hice un lugarcito donde todo habla de ti.</p>
+        <button class="primary" id="start">Tengo algo para ti <span aria-hidden="true">♡</span></button>
+        <div class="small-note"><span aria-hidden="true">♫</span> La música empieza en la siguiente parte.</div>
+      </div>
+      <div class="intro-art" id="intro-art">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <span class="art-star s1">✦</span><span class="art-star s2">✧</span><span class="art-star s3">✦</span>
+        <span class="floating-note note-top">el mundo tiene suerte<br>de tenerte</span>
+        <div class="big-twenty" aria-hidden="true">20</div>
+        <button class="cat-button hero-cat" aria-label="Acariciar al gatito"><svg viewBox="0 0 260 270"><use href="#kitty"/></svg></button>
+        <div class="birthday-seal">MAFER<span>♡</span>EDICIÓN ÚNICA</div>
+        <span class="floating-note note-bottom">y yo, de haberte<br>encontrado.</span>
+        <div class="cat-hint">psst… el gatito también quiere saludarte</div>
+      </div>
+      <div class="intro-bottom"><span>HECHO CON RECUERDOS, RISAS Y MUCHO CARIÑO</span><span>PARA TUS 20 AÑITOS ♡</span></div>
+    </section>
+
+    <section class="scene" id="casualidad" aria-labelledby="chance-title" hidden>
+      <div class="section-heading"><div class="eyebrow">NUESTRA BONITA CASUALIDAD</div><h2 id="chance-title" tabindex="-1">De algo tan random,<br><em>a alguien tan especial.</em></h2><p>No vimos venir esta conexión. Y de pronto, ya teníamos un mundo nuestro.</p></div>
+      <div class="memory-grid">
+        <button class="flip-card" aria-expanded="false"><span class="card-front"><span class="card-art chat-art" aria-hidden="true"><b>¿tú y yo?</b><i>quién lo diría ♡</i></span><span class="card-title">El giro inesperado</span><span class="card-instruction">Toca para descubrir</span></span><span class="card-back"><span class="little-icon">✦</span><strong>Lo más random.<br>Lo más bonito.</strong><span>Me sigue dando risa pensar en cómo nos conocimos. Ninguno imaginaba que de ahí iba a salir tanto cariño.</span><span class="card-instruction">Y mira todo lo que vivimos.</span></span></button>
+        <button class="flip-card" aria-expanded="false"><span class="card-front"><span class="card-art cat-card-art"><svg viewBox="0 0 260 270" aria-hidden="true"><use href="#kitty"/></svg></span><span class="card-title">Tus ocurrencias</span><span class="card-instruction">Toca para descubrir</span></span><span class="card-back"><span class="little-icon">♡</span><strong>Esa mente tuya…</strong><span>Tú soltabas una de tus ocurrencias y yo ya estaba riéndome. Y cuando te ponías un poquito atrevida… jajaja. Tan graciosa y tan linda a la vez.</span><span class="card-instruction">Sí, de esas también me acuerdo.</span></span></button>
+        <button class="flip-card" aria-expanded="false"><span class="card-front"><span class="card-art plate-art" aria-hidden="true"><span>♡</span></span><span class="card-title">Tu forma de cuidarme</span><span class="card-instruction">Toca para descubrir</span></span><span class="card-back"><span class="little-icon">☀</span><strong>El cariño estaba<br>en los detalles.</strong><span>Te preocupabas cuando no comía o dejaba todo para última hora. Esas cosas pequeñas me hacían sentir cuidado. Y no se me olvidan.</span><span class="card-instruction">Hasta tus regañitos tenían cariño.</span></span></button>
+      </div>
+      <div class="section-next"><p id="cards-progress" aria-live="polite">Hay tres pequeños recuerdos esperando por ti.</p><button class="primary" id="casualidad-next" data-next="constelacion" disabled>Hay algo que no olvido <span aria-hidden="true">♡</span></button></div>
+    </section>
+
+    <section class="scene constellation-scene" id="constelacion" aria-labelledby="constellation-title" hidden>
+      <div class="section-heading"><div class="eyebrow">UN MAPA HECHO DE MOMENTOS</div><h2 id="constellation-title" tabindex="-1">Toca las estrellas<br><em>que todavía brillan.</em></h2><p>Cada punto guarda una parte de lo que fuimos. No tienes que resolver nada; solo dejar que aparezcan.</p></div>
+      <div class="constellation-board" id="constellation-board" aria-label="Constelación interactiva">
+        <div class="constellation-glow"></div><div class="constellation-line line-a"></div><div class="constellation-line line-b"></div><div class="constellation-line line-c"></div>
+        <button class="constellation-star star-a" data-star="a" aria-label="Descubrir una estrella"><span>✦</span></button>
+        <button class="constellation-star star-b" data-star="b" aria-label="Descubrir otra estrella"><span>✦</span></button>
+        <button class="constellation-star star-c" data-star="c" aria-label="Descubrir otra estrella"><span>✦</span></button>
+        <button class="constellation-star star-d" data-star="d" aria-label="Descubrir otra estrella"><span>✦</span></button>
+        <div class="constellation-center"><div class="mini-orbit orbit-a"></div><div class="mini-orbit orbit-b"></div><svg viewBox="0 0 260 270" aria-hidden="true"><use href="#kitty"/></svg><span>nuestro pequeño<br>universo</span></div>
+        <div class="star-message" id="star-message" aria-live="polite">Toca una estrella para encenderla.</div>
+      </div>
+      <div class="section-next"><p id="star-progress">0 de 4 estrellas encendidas.</p><button class="primary" id="constellation-next" data-next="recuerdos" disabled>Ya puedo seguir <span aria-hidden="true">♡</span></button></div>
+    </section>
+
+    <section class="scene memory-scene" id="recuerdos" aria-labelledby="memory-title" hidden>
+      <div class="section-heading"><div class="eyebrow">UN RECUERDO QUE ABRAZA</div><h2 id="memory-title" tabindex="-1">A veces, querer<br><em>se parece a estar pendiente.</em></h2></div>
+      <div class="memory-layout">
+        <div class="memory-illustration"><div class="heart-orbit"></div><button id="memory-heart" class="heart-button" aria-label="Descubrir el recuerdo del hospital" aria-expanded="false"><span class="sculpted-heart" aria-hidden="true">♥</span></button><span class="floating-note">hay cuidados<br>que se quedan contigo</span><p id="heart-hint">Toca el corazón.</p></div>
+        <div class="hospital-note" id="hospital-note"><span class="paper-label">LO QUE QUIZÁ NO TE DIJE ASÍ</span><h3>Ese día,<br>me hiciste sentir acompañado.</h3><div id="hospital-copy" hidden><p>Cuando me puse mal y fui al hospital, estuviste tan pendiente de mí que sentí algo que no se me ha olvidado: que a alguien le importaba cómo estaba, justo cuando más lo necesitaba.</p><p>Me hiciste sentir cuidado de una manera muy especial. Si pudiera volver un ratito a un recuerdo contigo, abrazaría esa sensación.</p><p class="handwritten">Gracias por haber estado ahí, Waffer.</p></div><p id="hospital-teaser">Hay un momento contigo que guardo con un cariño enorme.</p></div>
+      </div>
+      <div class="section-next"><button class="primary" id="recuerdos-next" data-next="juego" disabled>Hay un juego pensado para ti <span aria-hidden="true">♡</span></button></div>
+    </section>
+
+    <section class="scene game-scene" id="juego" aria-labelledby="game-title" hidden>
+      <div class="section-heading"><div class="eyebrow">UN JUEGO SOLO PARA TI</div><h2 id="game-title" tabindex="-1">Encuentra tres corazones,<br><em>Waffer.</em></h2><p>Tu misión es sencilla: toca las tarjetas y encuentra los tres corazoncitos escondidos. Hay una pequeña sorpresa esperando al final.</p></div>
+      <div class="game-room" id="game-room">
+        <div class="game-intro"><span class="game-badge">♡</span><h3>Un pequeño reto</h3><p>No hay prisa. Solo quería regalarte un ratito de juego, como esos mundos nuestros donde cualquier cosa podía convertirse en una sonrisa.</p></div>
+        <div class="game-board" id="game-board" aria-label="Tarjetas del juego">
+          <button class="game-card" data-good="true" aria-label="Tarjeta misteriosa 1"><span>?</span></button><button class="game-card" data-good="false" aria-label="Tarjeta misteriosa 2"><span>?</span></button><button class="game-card" data-good="true" aria-label="Tarjeta misteriosa 3"><span>?</span></button><button class="game-card" data-good="false" aria-label="Tarjeta misteriosa 4"><span>?</span></button><button class="game-card" data-good="false" aria-label="Tarjeta misteriosa 5"><span>?</span></button><button class="game-card" data-good="true" aria-label="Tarjeta misteriosa 6"><span>?</span></button>
+        </div>
+        <p class="game-progress" id="game-progress" aria-live="polite">0 de 3 corazones encontrados.</p>
+        <div class="game-result" id="game-result" hidden><span class="eyebrow">TU RECOMPENSA</span><button class="reward-audio" id="game-audio-button" type="button" aria-pressed="false"><span class="reward-disc" aria-hidden="true">♫</span><span class="reward-copy"><strong>Escucha esto</strong><small>Lo grabé especialmente para ti</small></span><span class="reward-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button><p class="reward-status" id="game-audio-status" aria-live="polite">Toca para reproducir tu recompensa.</p></div>
+      </div>
+      <div class="section-next"><button class="primary" id="game-next" data-next="deseos" disabled>Seguir con tu deseo <span aria-hidden="true">✦</span></button></div>
+    </section>
+
+    <section class="scene wish-scene" id="deseos" aria-labelledby="wish-title" hidden>
+      <div class="wish-copy"><div class="eyebrow">VEINTE VUELTAS AL SOL</div><h2 id="wish-title" tabindex="-1">Pide un deseo,<br><em>Waffer.</em></h2><p>Yo ya pedí el mío: que esta nueva vuelta te traiga paz, risas bonitas y muchas razones para seguir adelante.</p><p class="quiet">No tienes que tenerlo todo resuelto a los veinte.<br>Ojalá te trates con el cariño que mereces.</p><button class="primary" id="blow">Apagar mis velitas <span aria-hidden="true">✦</span></button><p id="wish-status" class="wish-status" aria-live="polite">Piensa en algo bonito. Esto es solo para ti.</p></div>
+      <div class="cake-stage" id="cake-stage"><div class="cake-halo"></div><span class="art-star s1">✦</span><span class="art-star s2">✧</span><div class="cake-scene"><div class="candles"><div class="number-candle"><span class="flame"></span>2</div><div class="number-candle"><span class="flame"></span>0</div></div><div class="cake"><div class="cake-top"><span>♡</span></div><div class="icing"><i></i><i></i><i></i><i></i><i></i></div><div class="cake-ribbon"></div><div class="cake-pearl p1"></div><div class="cake-pearl p2"></div><div class="cake-pearl p3"></div><div class="cake-pearl p4"></div><div class="cake-pearl p5"></div></div><div class="cake-plate"></div></div><span class="cake-caption">un pastelito, veinte añitos y todo mi cariño</span></div>
+      <div class="wish-reveal" id="wish-reveal" hidden><div class="eyebrow">UN DESEO MÁS, POR SI LO NECESITAS</div><p id="wish-text" aria-live="polite"></p><button class="text-button" id="another-wish">Regálame otro deseo <span aria-hidden="true">✧</span></button><button class="primary" data-next="carta">Me queda algo por decirte <span aria-hidden="true">♡</span></button></div>
+    </section>
+
+    <section class="scene letter-scene" id="carta" aria-labelledby="letter-title" hidden>
+      <div class="section-heading"><div class="eyebrow">DE MÍ, PARA TI</div><h2 id="letter-title" tabindex="-1">Hay cosas que merecen<br><em>decirse con el corazón.</em></h2></div>
+      <div class="letter-wrapper"><button class="envelope" id="open-letter" aria-expanded="false"><span class="envelope-flap"></span><span class="envelope-label">Para mi Waffer</span><span class="wax-seal">w</span><span class="envelope-hint">Toca para abrir tu carta</span></button>
+      <article class="letter-paper" id="letter-paper" hidden>
+        <div class="letter-meta"><span>3 DE DICIEMBRE</span><span>CON MUCHO CARIÑO ♡</span></div>
+        <h3>Mi Waffer:</h3>
+        <p>Felices 20 añitos. Hoy quería hacer algo más que mandarte un «feliz cumpleaños» y ya. Me acordé de que alguna vez me dijiste que tus cumples no suelen sentirse tan especiales, que a veces los pasas sola. Me quedé pensando en eso, y quise prepararte este pequeño lugar para celebrar que estás aquí.</p>
+        <p>Quién iba a decir que, de esa forma tan random de conocernos, iba a nacer una conexión tan bonita. Contigo no faltaron las risas, las ocurrencias ni ese cariño que aparecía hasta en los detalles más pequeños: en cómo me tratabas, en que te preocuparas porque no comía o porque dejaba todo para última hora.</p>
+        <p>Y hay un recuerdo que guardo especialmente: cuando me puse mal y fui al hospital. Estabas tan pendiente de mí que me hiciste sentir acompañado justo cuando más lo necesitaba. No sé si alguna vez te expliqué lo mucho que significó para mí, pero todavía lo recuerdo con muchísimo cariño.</p>
+        <p>También quiero reconocer mi parte en lo que nos hizo daño. A veces sobrepensaba todo y terminaba enojándome por cosas pequeñas. Perdón por las veces en que eso nos hizo las cosas más difíciles. Me habría gustado saber expresarme mejor.</p>
+        <blockquote>Aunque hoy estemos un poco distanciados, fui feliz contigo.<br><em>Lo fui. Y mucho.</em></blockquote>
+        <p>Cuando estábamos en nuestro mundo, todo se sentía tan bonito. Me gustaba imaginarnos juntitos, felices, construyendo eso que queríamos. Hoy agradezco que hayamos compartido esas ilusiones, las conversaciones y tantas risas. Gracias por dejarme conocer un pedacito de tu vida.</p>
+        <p>Para tus veinte deseo que, poco a poco, lo que te pesa se vuelva más llevadero. Que encuentres calma, personas que te cuiden bonito y motivos para seguir soñando. Que no te rindas contigo, Waffer. Y que recuerdes que descansar y dejarte acompañar también está bien.</p>
+        <p>No hace falta que hoy resolvamos nada; hoy solo quería dejarte un deseo para esta nueva etapa: que encuentres días más ligeros, personas que sepan quedarse y una calma que no tengas que ganarte. 🤍</p>
+        <p>Ojalá aprendas a mirarte con la misma ternura con la que yo te recuerdo. No tienes que responderme nada ni sentir ninguna presión; guarda esto como un abrazo que llegó hasta ti desde lejos. 💌</p>
+        <p class="letter-ending">Te quiero muchísimo, Waffer.<br><em>Feliz cumpleaños, Mafer. Que tus veinte te encuentren en paz y rodeada de cosas bonitas. 🎂💗✨</em></p>
+        <div class="letter-signoff"><span>Con cariño,<br>quien tuvo la suerte de coincidir contigo.</span><svg viewBox="0 0 260 270" aria-hidden="true"><use href="#kitty"/></svg></div>
+      </article></div>
+      <div class="letter-after" id="letter-after" hidden><p>No es solo un cumpleaños más.<br><em>Es el tuyo. Y tú sí eres especial.</em></p><button class="text-button" id="final-hug">Un abracito para ti <span aria-hidden="true">♡</span></button></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
